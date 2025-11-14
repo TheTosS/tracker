@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Учет отгрузок</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .sent { background-color: #fff3cd; }
+        .received { background-color: #d1ecf1; }
+        .completed { background-color: #d4edda; }
+    </style>
+</head>
+<body>
+    <h1>Учет отгрузок на гальванику и покраску</h1>
+
+    <a href="{% url 'add_shipment' %}">+ Добавить новую отгрузку</a>
+
+    <table>
+        <tr>
+            <th>Номер чертежа</th>
+            <th>Количество</th>
+            <th>Дата отправки</th>
+            <th>Статус</th>
+            <th>Дата создания</th>
+        </tr>
+        {% for shipment in shipments %}
+        <tr class="{{ shipment.status }}">
+            <td>{{ shipment.drawing_number }}</td>
+            <td>{{ shipment.quantity }}</td>
+            <td>{{ shipment.shipment_date }}</td>
+            <td>{{ shipment.get_status_display }}</td>
+            <td>{{ shipment.created_at|date:"d.m.Y H:i" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

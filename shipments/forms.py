@@ -1,11 +1,18 @@
 from django import forms
-from .models import Shipment
+from .models import Lieferung
 
-class ShipmentForm(forms.ModelForm):
+class LieferungForm(forms.ModelForm):
     class Meta:
-        model = Shipment
-        fields = ['drawing_number', 'quantity', 'shipment_date', 'status', 'notes']
+        model = Lieferung
+        fields = ['zeichnungs_nummer', 'menge', 'lieferdatum', 'status', 'notizen']
         widgets = {
-            'shipment_date': forms.DateInput(attrs={'type': 'date'}),
-            'notes': forms.Textarea(attrs={'rows': 3}),
+            'lieferdatum': forms.DateInput(attrs={'type': 'date'}),
+            'notizen': forms.Textarea(attrs={'rows': 3}),
+        }
+        labels = {
+            'zeichnungs_nummer': 'Zeichnungsnummer',
+            'menge': 'Anzahl Teile',
+            'lieferdatum': 'Versanddatum',
+            'status': 'Status',
+            'notizen': 'Notizen',
         }

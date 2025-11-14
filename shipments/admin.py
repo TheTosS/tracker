@@ -1,9 +1,9 @@
 from django.contrib import admin
-from .models import Shipment
+from .models import Lieferung
 
-@admin.register(Shipment)
-class ShipmentAdmin(admin.ModelAdmin):
-    list_display = ['drawing_number', 'quantity', 'shipment_date', 'status', 'created_at']
-    list_filter = ['status', 'shipment_date']
-    search_fields = ['drawing_number']
-    list_editable = ['status']  # Можно менять статус прямо в списке
+@admin.register(Lieferung)
+class LieferungAdmin(admin.ModelAdmin):
+    list_display = ['zeichnungs_nummer', 'menge', 'lieferdatum', 'status', 'erstellt_am']
+    list_filter = ['status', 'lieferdatum']
+    search_fields = ['zeichnungs_nummer']
+    list_editable = ['status']

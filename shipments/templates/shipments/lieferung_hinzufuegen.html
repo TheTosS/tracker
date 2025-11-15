@@ -71,7 +71,7 @@
     <div class="container">
         <h1>📝 Neue Lieferung hinzufügen</h1>
 
-        <form method="post">
+        <form method="post" id="lieferungForm">
             {% csrf_token %}
 
             <div class="form-group">
@@ -103,5 +103,18 @@
             <a href="{% url 'lieferungen_liste' %}" class="btn btn-secondary">← Zurück zur Liste</a>
         </form>
     </div>
+
+    <script>
+        // Setze heutiges Datum als Standard, falls Feld leer ist
+        document.addEventListener('DOMContentLoaded', function() {
+            const dateField = document.getElementById('id_lieferdatum');
+
+            if (dateField && !dateField.value) {
+                const today = new Date();
+                const formattedDate = today.toISOString().split('T')[0];
+                dateField.value = formattedDate;
+            }
+        });
+    </script>
 </body>
 </html>
